@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Florence, My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ffb3c1);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      position: relative;
+    }
+
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: normal;
+    }
+
+    p {
+      max-width: 650px;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .heart {
+      font-size: 3.5rem;
+      animation: pulse 1.3s infinite;
+      margin: 20px 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      background: #fff;
+      color: #ff1f4b;
+      border: none;
+      padding: 14px 30px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yesMessage {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.35rem;
+      max-width: 700px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      animation: fall 3s linear infinite;
+      top: -10px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <img src="florence.jpg" alt="Florence Vero Kun">
+
+    <h1>Florence Vero Kun 💕</h1>
+    <h2>Happy Valentine’s Day, My Heart</h2>
+
+    <div class="heart">❤️</div>
+
+    <p>
+      Florence, from the moment you came into my life, everything changed.
+      You brought peace to my heart and joy to my days.
+      You are rare, beautiful, and deeply special to me.
+    </p>
+
+    <p>
+      Today, I just want to ask you one honest question…
+    </p>
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <div>
+      <button onclick="sayYes()">Yes 💘</button>
+      <button onmouseover="moveNo(this)">No 🙈</button>
+    </div>
+
+    <div id="yesMessage">
+      🥰 You just made me the happiest person alive.<br><br>
+      Thank you for choosing me, Florence.
+      I promise to cherish you, protect your heart,
+      and build beautiful memories together.
+      ❤️✨
+    </div>
+
+    <footer>
+      Forever yours,<br>
+      <strong>Lomaxca</strong> 💕
+    </footer>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("yesMessage").style.display = "block";
+      for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          ["#fff", "#ff1f4b", "#ffd1dc"][Math.floor(Math.random() * 3)];
+        confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function moveNo(btn) {
+      btn.style.transform =
+        `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px)`;
+    }
+  </script>
+
+</body>
+</html>
